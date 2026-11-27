@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 247 250;
+  --surface: 255 255 255;
+  --surface-2: 247 249 252;
+  --border: 226 232 240;
+  --text: 15 23 42;
+  --muted: 100 116 139;
+  --brand: 16 185 129;
+  --brand-strong: 4 120 87;
+  --brand-soft: 236 253 245;
+}
+
+.dark {
+  --bg: 8 13 25;
+  --surface: 14 21 36;
+  --surface-2: 19 28 46;
+  --border: 31 43 63;
+  --text: 241 245 249;
+  --muted: 148 163 184;
+  --brand: 52 211 153;
+  --brand-strong: 16 185 129;
+  --brand-soft: 8 47 38;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+::selection {
+  background-color: rgb(var(--brand) / 0.25);
+}
+
+/* Numeric alignment for finance figures */
+.num,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--muted) / 0.3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgb(var(--muted) / 0.25);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* App atmosphere */
+.app-canvas {
+  background-image:
+    radial-gradient(60rem 40rem at 100% -10%, rgb(var(--brand) / 0.07), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 0%, rgb(59 130 246 / 0.05), transparent 60%);
+}
+
+.auth-canvas {
+  background-color: #07101f;
+  background-image:
+    radial-gradient(45rem 45rem at 15% 10%, rgba(16, 185, 129, 0.22), transparent 55%),
+    radial-gradient(35rem 35rem at 90% 90%, rgba(59, 130, 246, 0.14), transparent 60%),
+    linear-gradient(160deg, #07101f 0%, #0b1626 55%, #07101f 100%);
+}
+
+.auth-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 72%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(var(--muted) / 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Recharts */
+.recharts-wrapper,
+.recharts-surface {
+  outline: none !important;
+}
+.recharts-cartesian-axis-tick text {
+  fill: rgb(var(--muted));
+  font-size: 11px;
+  font-weight: 500;
+}
+.recharts-cartesian-grid line {
+  stroke: rgb(var(--border));
+}
+.recharts-tooltip-cursor {
+  fill: rgb(var(--muted) / 0.06);
+}
+
+/* Smooth page entrance */
+.page-enter {
+  animation: page-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top safe area for Android edge-to-edge and notched devices */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Bottom safe area for mobile navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mb-safe-nav {
+  margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print,
+  aside,
+  bottom-nav {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
