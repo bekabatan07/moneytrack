@@ -3,6 +3,26 @@
 Личный финансовый трекер на React + TypeScript + Tailwind CSS + Recharts + Supabase.
 Интерфейс на русском (есть казахский и английский), базовая валюта — тенге (₸).
 
+## Публичная веб-версия
+
+Сайт опубликован на GitHub Pages:
+
+- **Открыть:** <https://bekabatan07.github.io/moneytrack/>
+- **Репозиторий:** <https://github.com/bekabatan07/moneytrack>
+- **Демо-вход:** `demo@moneytrack.kz` / `demo12345`
+
+Публичная версия работает в локальном режиме: данные хранятся в `localStorage` браузера и не покидают устройство. У каждого посетителя свой набор данных.
+
+Обновление сайта после изменений:
+
+```powershell
+npm run deploy:pages
+```
+
+Скрипт собирает проект с `VITE_BASE=/moneytrack/` и публикует `dist/` в ветку `gh-pages`. Требуются `git` и авторизованный `gh` (или настроенный credential helper GitHub).
+
+Маршрутизация SPA на GitHub Pages работает через `dist/404.html` (копия `index.html`), файл создаётся автоматически в `postbuild`.
+
 ## Скачать APK
 
 Подписанный release-APK для Android 7.0+ (`kz.moneytrack.app`, версия 1.0.0):

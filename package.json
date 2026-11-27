@@ -15,7 +15,8 @@
     "android:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-app-assets.ps1 && capacitor-assets generate --android",
     "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
     "android:release": "npm run android:sync && cd android && gradlew.bat assembleRelease",
-    "android:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-apk.ps1"
+    "android:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-apk.ps1",
+    "deploy:pages": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.0",
